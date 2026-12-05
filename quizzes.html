@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes & Assignments | EASTC Learning Portal</title>
+    <link rel="stylesheet" href="student-dashboard.css">
+    <link rel="stylesheet" href="ai-assistant.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>EASTC</h2>
+        <p class="portal-name">Learning Portal</p>
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="timetable.html">Timetable</a>
+            <a href="quizzes.html" class="active">Quizzes &amp; Assignments</a>
+            <a href="student-dashboard.html#notes">Lecture Notes</a>
+        </nav>
+        <a href="eastc.html" class="logout-btn">Home Page</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Quizzes &amp; Assignments</h2>
+                <p>Select a course to view assessments, deadlines, submission status, and marks.</p>
+            </div>
+            <div class="student-profile">
+                <div class="avatar">Q</div>
+                <span>Assessments</span>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Course Assessments</h1>
+            <p>Open a course card to see its quizzes and assignments. Enter your registration number to check your submission status and marks.</p>
+        </section>
+
+        <section class="section" id="assessmentCourses">
+            <h2>Courses</h2>
+            <p class="section-note" id="assessmentStatus">Loading courses...</p>
+            <div class="course-grid three-col" id="assessmentCourseGrid">
+                <p class="empty-message">Loading courses...</p>
+            </div>
+        </section>
+
+        <section class="section" id="assessmentDetail" style="display:none;">
+            <button type="button" class="btn-link back-btn" id="backToAssessmentCourses">Back to courses</button>
+            <h2 id="assessmentCourseTitle">Course Quizzes &amp; Assignments</h2>
+            <p class="section-note" id="assessmentCourseMeta"></p>
+
+            <div class="filter-row">
+                <div>
+                    <label for="regNumberInput">Registration number (to check your status &amp; marks)</label>
+                    <input type="text" id="regNumberInput" placeholder="e.g. EASTC/2026/001">
+                </div>
+                <button type="button" class="btn-link" id="checkSubmissionsBtn">Check Status</button>
+            </div>
+            <p class="section-note" id="submissionStatusNote">Showing assessments from the database. Enter your registration number to load your submission status and marks.</p>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Title</th>
+                            <th>Deadline</th>
+                            <th>Total Marks</th>
+                            <th>Submission Status</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assessmentBody">
+                        <tr><td colspan="6" class="empty-cell">Select a course.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 EASTC Learning Portal</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="quizzes.js"></script>
+    <script src="ai-assistant.js"></script>
+</body>
+</html>

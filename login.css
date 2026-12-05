@@ -1,0 +1,27 @@
+/* EASTC login: liquid glass */
+:root{--gold:#f0b429;--gold-2:#ffd36e;--serif:Georgia,"Times New Roman",serif;--bg:radial-gradient(60vmax 60vmax at 8% 12%,rgba(233,168,32,.38),transparent 60%),radial-gradient(55vmax 55vmax at 92% 18%,rgba(40,170,255,.42),transparent 60%),radial-gradient(60vmax 60vmax at 70% 95%,rgba(130,90,255,.38),transparent 62%),linear-gradient(135deg,#061528,#0b2a4a 55%,#0d3566);}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg) fixed;background-color:#0b2a4a;color:#f3f8ff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.login-container{width:100%;max-width:440px}
+.login-header{text-align:center;margin-bottom:24px}
+.login-header h1{font-family:var(--serif);font-size:44px;letter-spacing:.14em;color:#fff}
+.login-header p{margin-top:6px;color:rgba(232,242,255,.75)}
+.login-box{padding:34px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);border-top:3px solid var(--gold);box-shadow:0 14px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.login-box{background:rgba(14,48,92,.94)}}
+.login-box h2{font-family:var(--serif);color:#fff;margin-bottom:8px}
+.login-box > p{color:rgba(232,242,255,.75);font-size:15px;margin-bottom:18px}
+form label{display:block;margin:16px 0 6px;font-weight:600;color:#fff}
+form input,form select{width:100%;padding:12px 14px;color:#fff;font:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.18);color-scheme:dark;transition:border-color .2s,background .2s}
+form input::placeholder{color:rgba(232,242,255,.55)}
+form input:focus,form select:focus{outline:none;border-color:var(--gold-2);background:rgba(255,255,255,.16)}
+form select option{color:#0b2a4a;background:#fff}
+form button{width:100%;padding:14px;margin-top:24px;font:inherit;font-weight:700;color:#0b2a4a;cursor:pointer;border:1px solid rgba(255,255,255,.55);border-radius:14px;background:linear-gradient(135deg,rgba(255,211,110,.95),rgba(240,180,41,.85));box-shadow:0 6px 18px rgba(240,180,41,.3),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .15s}
+form button:hover{transform:translateY(-2px)}
+form button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+form button:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.show-pass{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:10px;cursor:pointer}
+.show-pass input{width:auto;accent-color:var(--gold)}
+.back-home{text-align:center;margin-top:20px}
+.back-home a{color:var(--gold-2);text-decoration:none;font-weight:600}
+.back-home a:hover{text-decoration:underline}
+footer{color:rgba(232,242,255,.7);text-align:center;margin-top:22px;font-size:13px}

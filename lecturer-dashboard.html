@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lecturer Dashboard | EASTC</title>
+
+    <link rel="stylesheet" href="lecturer-dashboard.css">
+    <link rel="stylesheet" href="ai-assistant.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>EASTC</h2>
+        <p>Lecturer Portal</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#upload">Upload Notes</a>
+            <a href="#uploaded">My Uploads</a>
+            <a href="#nhif">NHIF Batches</a>
+            <a href="#account">Account</a>
+        </nav>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h2>Lecturer Dashboard</h2>
+                <p>Manage your academic materials</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">L</div>
+                <span>Lecturer</span>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h1>Welcome, Lecturer!</h1>
+            <p>
+                Upload and manage lecture notes
+                for EASTC students.
+            </p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h2 id="totalNotes">0</h2>
+                <p>Uploaded Notes</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="courseCount">0</h2>
+                <p>Courses</p>
+            </div>
+
+        </section>
+
+        <!-- Upload Form -->
+        <section class="section" id="upload">
+
+            <h2>Upload Lecture Notes</h2>
+
+            <form id="uploadForm">
+
+              <label for="course">Select Course</label>
+
+<select id="course" required>
+    <option value="">Select Course</option>
+</select>  
+
+                <label for="title">Notes Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter notes title"
+                    required
+                >
+
+                <label for="topic">Topic</label>
+
+                <input
+                    type="text"
+                    id="topic"
+                    placeholder="Enter topic"
+                    required
+                >
+
+                <label for="semester">Semester</label>
+
+                <select id="semester" required>
+                    <option value="">Choose Semester</option>
+                    <option value="Semester 1">Semester 1</option>
+                    <option value="Semester 2">Semester 2</option>
+                </select>
+
+                <label for="noteFile">Upload PDF notes (maximum 2 MB)</label>
+
+                <input
+                    type="file"
+                    id="noteFile"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <button type="submit">
+                    Upload Notes
+                </button>
+
+            </form>
+
+            <p id="uploadMessage"></p>
+
+        </section>
+
+        <!-- Uploaded Notes -->
+        <section class="section" id="uploaded">
+
+            <h2>My Uploaded Notes</h2>
+
+            <div id="uploadedNotes">
+
+                <p class="empty-message">
+                    No notes uploaded yet.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- NHIF Batches -->
+        <section class="section" id="nhif">
+            <h2>NHIF Batches</h2>
+            <p class="empty-message">Files uploaded here are public: anyone can see them on the Home page.</p>
+
+            <form id="nhifForm">
+                <label for="nhifTitle">Batch name</label>
+                <input type="text" id="nhifTitle" placeholder="e.g. Batch 1, 2026/2027" required>
+
+                <label for="nhifDescription">Description (optional)</label>
+                <input type="text" id="nhifDescription" placeholder="e.g. Collect cards at the Dean's office">
+
+                <label for="nhifFile">Upload file (PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, max 10 MB)</label>
+                <input type="file" id="nhifFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+
+                <button type="submit">Upload Batch</button>
+            </form>
+
+            <h3 class="subheading">My NHIF Batches</h3>
+            <div id="nhifUploads"></div>
+        </section>
+
+        <section class="section" id="account">
+            <h2>Change Password</h2>
+            <form id="passwordForm">
+                <label for="newPassword">New password</label>
+                <input type="password" id="newPassword" minlength="10" placeholder="Minimum 10 characters" autocomplete="new-password" required>
+                <label for="confirmPassword">Confirm new password</label>
+                <input type="password" id="confirmPassword" minlength="10" autocomplete="new-password" required>
+                <button type="submit">Update password</button>
+            </form>
+        </section>
+
+        <footer>
+            Â© 2026 EASTC Learning Portal
+        </footer>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="lecturer-dashboard.js"></script>
+<script src="account.js"></script>
+<script src="nhif-lecturer.js"></script>
+    
+
+    <script src="ai-assistant.js"></script>
+</body>
+</html>
+
+

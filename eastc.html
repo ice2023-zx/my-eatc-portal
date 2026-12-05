@@ -1,0 +1,95 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EASTC Learning Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-assistant.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <h2>EASTC PORTAL</h2>
+
+            <button type="button" class="menu-toggle" id="menuToggle"
+                    aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- Outside .navbar so the glass blur works -->
+        <ul class="site-menu" id="siteMenu">
+            <li><a href="eastc.html">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="timetable.html">Timetable</a></li>
+            <li><a href="quizzes.html">Quizzes &amp; Assignments</a></li>
+            <li><a href="student-dashboard.html">Lecture Notes</a></li>
+            <li><a href="#nhif">NHIF Batches</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to EASTC Learning Portal</h1>
+
+        <p>
+            Your Digital Platform for Lecture Notes
+            and Academic Resources.
+        </p>
+
+        <a href="#courses" class="btn">
+            Explore Courses
+        </a>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <h2>Our Courses</h2>
+    </section>
+    <div class="course-container" id="courseContainer"></div>
+
+    <!-- NHIF Batches (public, no login) -->
+    <section class="nhif" id="nhif">
+        <h2>NHIF Batches</h2>
+        <p>Find your batch and open the list. No login needed.</p>
+        <div class="nhif-list" id="nhifList">
+            <p>Loading NHIF batches...</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Our Portal</h2>
+
+        <p>
+            EASTC Learning Portal connects lecturers
+            and students through a digital platform
+            for sharing academic materials.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 EASTC Learning Portal.
+            All Rights Reserved.
+        </p>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="home.js"></script>
+    <script src="menu.js"></script>
+    <script src="ai-assistant.js"></script>
+
+</body>
+</html>
+
+

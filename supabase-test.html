@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EASTC Database Test</title>
+</head>
+<body>
+
+    <h1>EASTC Database Connection</h1>
+
+    <p id="status">Connecting...</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+        async function testConnection() {
+            const status = document.getElementById("status");
+
+            const { data, error } = await eastcSupabase
+                .from("courses")
+                .select("*");
+
+            if (error) {
+                status.textContent = "Connection failed: " + error.message;
+                return;
+            }
+
+            status.textContent =
+                "Connected successfully! Courses found: " + data.length;
+        }
+
+        testConnection();
+    </script>
+
+</body>
+</html>
+
