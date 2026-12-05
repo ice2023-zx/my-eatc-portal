@@ -78,7 +78,7 @@
       h3.textContent = course.name;
 
       var p = document.createElement('p');
-      p.textContent = 'Course code: ' + course.code;
+      p.textContent = course.code;
 
       var btn = document.createElement('button');
       btn.type = 'button';
