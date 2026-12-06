@@ -1,7 +1,7 @@
 ﻿const courseContainer = document.getElementById("courseContainer");
 
 async function loadHomeCourses() {
-    courseContainer.innerHTML = '<p style="color:rgba(232,242,255,.74)">Loading courses...</p>';
+    courseContainer.innerHTML = '<p style="color:#687873">Loading courses...</p>';
 
     let courses = [];
     try {
@@ -14,12 +14,12 @@ async function loadHomeCourses() {
         courses = data || [];
     } catch (err) {
         console.error(err);
-        courseContainer.innerHTML = '<p style="color:rgba(232,242,255,.74)">Could not load courses from database. Please check your connection.</p>';
+        courseContainer.innerHTML = '<p style="color:#687873">Could not load courses from database. Please check your connection.</p>';
         return;
     }
 
     if (courses.length === 0) {
-        courseContainer.innerHTML = '<p style="color:rgba(232,242,255,.74)">No courses found in the database yet.</p>';
+        courseContainer.innerHTML = '<p style="color:#687873">No courses found in the database yet.</p>';
         return;
     }
 
@@ -33,7 +33,7 @@ async function loadHomeCourses() {
         heading.textContent = course.name;
 
         const code = document.createElement("p");
-        code.textContent = "Course code: " + course.code;
+        code.textContent = course.code;
 
         const button = document.createElement("button");
         button.type = "button";
@@ -180,10 +180,14 @@ async function loadNhifBatches() {
 
         if (error) throw error;
         if (!data || data.length === 0) {
+            const count = document.getElementById("nhifCount");
+            if (count) count.textContent = "0 batch folders";
             showMessage("No NHIF batches yet.");
             return;
         }
 
+        const count = document.getElementById("nhifCount");
+        if (count) count.textContent = data.length + " batch folders";
         list.replaceChildren();
         data.forEach(function (batch) {
             const item = document.createElement("div");
@@ -197,7 +201,6 @@ async function loadNhifBatches() {
             const icon = document.createElement("span");
             icon.className = "nhif-folder-icon";
             icon.setAttribute("aria-hidden", "true");
-            icon.textContent = "📁";
 
             const info = document.createElement("div");
             info.className = "nhif-folder-info";
@@ -220,7 +223,7 @@ async function loadNhifBatches() {
 
             const chevron = document.createElement("span");
             chevron.className = "nhif-chevron";
-            chevron.textContent = "Open";
+            chevron.textContent = "Open folder →";
 
             header.append(icon, info, chevron);
 
@@ -233,7 +236,7 @@ async function loadNhifBatches() {
                 // close others
                 list.querySelectorAll(".nhif-files-panel").forEach(function (p) { p.style.display = "none"; });
                 list.querySelectorAll(".nhif-folder-header").forEach(function (h) { h.setAttribute("aria-expanded", "false"); h.classList.remove("open"); });
-                list.querySelectorAll(".nhif-chevron").forEach(function (c) { c.textContent = "Open"; });
+                list.querySelectorAll(".nhif-chevron").forEach(function (c) { c.textContent = "Open folder →"; });
 
                 if (isOpen) return;
 

@@ -39,7 +39,11 @@ function displayCourses() {
 
         const code = document.createElement("p");
         const total = notes.filter(function (n) { return n.course_id === course.id; }).length;
-        code.textContent = course.code + ", " + total + (total === 1 ? " note" : " notes");
+        code.textContent = course.code;
+
+        const meta = document.createElement("p");
+        meta.className = "course-meta";
+        meta.textContent = total + (total === 1 ? " note" : " notes");
 
         const button = document.createElement("button");
         button.textContent = "View Notes";
@@ -48,7 +52,7 @@ function displayCourses() {
             showCourseNotes(course.id);
         });
 
-        card.append(heading, code, button);
+        card.append(heading, code, meta, button);
         courseContainer.appendChild(card);
     });
 

@@ -9,37 +9,44 @@
 </head>
 <body>
     <aside class="sidebar">
-        <h2>EASTC</h2>
-        <p class="portal-name">Learning Portal</p>
+        <a class="brand-lockup" href="eastc.html" aria-label="EASTC Learning Portal home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 19V8l8-4 8 4v11M8 19v-6h8v6M7 9h.01M12 9h.01M17 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="brand-copy"><strong>EASTC</strong><span>Learning Portal</span></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
         <nav>
-            <a href="student-dashboard.html">Dashboard</a>
-            <a href="timetable.html">Timetable</a>
-            <a href="quizzes.html" class="active">Quizzes &amp; Assignments</a>
-            <a href="student-dashboard.html#notes">Lecture Notes</a>
+            <a href="student-dashboard.html"><span class="nav-icon" aria-hidden="true">▤</span>Courses</a>
+            <a href="timetable.html"><span class="nav-icon" aria-hidden="true">◷</span>Timetable</a>
+            <a href="quizzes.html" class="active"><span class="nav-icon" aria-hidden="true">☷</span>Quiz / Assignment</a>
+            <a href="eastc.html#nhif"><span class="nav-icon" aria-hidden="true">▱</span>NHIF Batches</a>
+            <a href="student-dashboard.html#notes"><span class="nav-icon" aria-hidden="true">▧</span>Lecture Notes</a>
         </nav>
-        <a href="eastc.html" class="logout-btn">Home Page</a>
+        <p class="sidebar-footnote">Eastern Africa Statistical<br>Training Centre</p>
     </aside>
 
     <main class="main-content">
-        <header class="topbar">
-            <div>
-                <h2>Quizzes &amp; Assignments</h2>
-                <p>Select a course to view assessments, deadlines, submission status, and marks.</p>
-            </div>
-            <div class="student-profile">
-                <div class="avatar">Q</div>
-                <span>Assessments</span>
+        <header class="portal-bar">
+            <div class="breadcrumbs"><a href="eastc.html">Learning Portal</a><span>/</span><span>Quiz / Assignment</span></div>
+            <div class="portal-actions">
+                <a class="portal-action" href="eastc.html">Home</a>
+                <a class="portal-action primary" href="login.html">Login</a>
             </div>
         </header>
-
-        <section class="welcome">
-            <h1>Course Assessments</h1>
-            <p>Open a course card to see its quizzes and assignments. Enter your registration number to check your submission status and marks.</p>
+        <section class="page-intro">
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1>Quiz / Assignment</h1>
+                <p>Select a course to review its quizzes and assignments.</p>
+            </div>
+            <span class="count-pill">15 courses</span>
         </section>
 
-        <section class="section" id="assessmentCourses">
-            <h2>Courses</h2>
-            <p class="section-note" id="assessmentStatus">Loading courses...</p>
+        <section id="assessmentCourses">
+            <p class="page-notice" id="assessmentStatus">Loading courses...</p>
             <div class="course-grid three-col" id="assessmentCourseGrid">
                 <p class="empty-message">Loading courses...</p>
             </div>
